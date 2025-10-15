@@ -1,103 +1,125 @@
-import Image from "next/image";
+// app/page.tsx
+"use client";
+
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen">
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 pb-12">
+        <div className="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+              Build a smarter portfolio in minutes
+            </h1>
+            <p className="mt-4 text-slate-300">
+              PortfolioWise helps investors of any level turn goals and risk comfort
+              into a diversified, easy-to-follow plan. Adjust markets, risk, and
+              contributions, then see clear projections.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <Link
+                href="/build"
+                className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700"
+              >
+                Get started
+              </Link>
+              <a
+                href="#how"
+                className="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 font-medium text-slate-200 hover:border-slate-600"
+              >
+                How it works
+              </a>
+            </div>
+            <p className="mt-3 text-xs text-slate-400">
+              Educational demo. Not financial advice.
+            </p>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          {/* Hero visual card */}
+          <div className="rounded-2xl border border-slate-700 bg-slate-800 p-4">
+            <div className="rounded-xl bg-slate-900 p-4">
+              <div className="flex items-center justify-between">
+                <div className="text-sm text-slate-300">Example allocation</div>
+                <span className="text-xs text-slate-500">Risk: Balanced</span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
+                {[
+                  ["VOO", "US Large Cap", "32%"],
+                  ["VXUS", "Intl Equity", "10%"],
+                  ["BND", "US Core Bonds", "35%"],
+                  ["VNQ", "US REITs", "8%"],
+                  ["GLD", "Gold", "5%"],
+                ].map(([t, _label, w]) => (
+                  <div
+                    key={t}
+                    className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950 px-3 py-2"
+                  >
+                    <span className="font-semibold">{t}</span>
+                    <span className="text-slate-300">{w}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-slate-400">
+                Preview only. Try the builder for your own mix.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Value props */}
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { title: "Clear", desc: "Explanations for each market: what it is, why it helps, and what to watch." },
+            { title: "Personalized", desc: "Pick your markets, set your risk, and get a plan that fits your goals." },
+            { title: "Actionable", desc: "Export your allocation and follow broker links to start investing." },
+          ].map((f) => (
+            <div key={f.title} className="rounded-xl border border-slate-700 bg-slate-800 p-5">
+              <h3 className="text-lg font-semibold">{f.title}</h3>
+              <p className="mt-2 text-slate-300">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="text-2xl font-semibold">How it works</h2>
+        <ol className="mt-6 grid gap-6 md:grid-cols-3">
+          {[
+            { step: "1", title: "Choose markets", desc: "Stocks, bonds, cash, real estate, gold, or crypto. You decide what to include." },
+            { step: "2", title: "Set risk and contributions", desc: "Use the risk slider or quick quiz. Add your initial amount and monthly plan." },
+            { step: "3", title: "Review and export", desc: "See weights, dollar amounts, and projections. Download a CSV to take action." },
+          ].map((s) => (
+            <li key={s.step} className="rounded-xl border border-slate-700 bg-slate-800 p-5">
+              <div className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 font-semibold text-white">
+                {s.step}
+              </div>
+              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+              <p className="mt-1 text-slate-300">{s.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8">
+          <Link href="/build" className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
+            Try the builder
+          </Link>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="rounded-2xl border border-slate-700 bg-slate-800 p-8 text-center">
+          <h2 className="text-2xl font-semibold">Ready to build your plan?</h2>
+          <p className="mt-2 text-slate-300">It takes about two minutes to get a personalized draft.</p>
+          <Link href="/build" className="mt-5 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
+            Start now
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }
